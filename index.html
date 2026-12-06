@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Koh Rong en febrero">
+<meta property="og:description" content="La isla, cómo llegar desde Málaga, barcos, playas y el plancton que brilla.">
+<meta property="og:image" content="fotos/portada.jpg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Koh Rong en febrero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: columna única de lectura, mapa esquemático arriba, bloques por tema; banda marina en la cabecera */
+:root{
+  --bg:#f3f7f6; --surface:#ffffff; --fg:#13302f; --muted:#56706d; --line:#d5e2df;
+  --sea:#0c6b6a; --sea-soft:#d8ecea; --sand:#e9d9b8; --coral:#d4593a; --glow:#2fd3c4;
+  --land:#cfdcc2; --water:#bfe0dc;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1716; --surface:#11211f; --fg:#e4efed; --muted:#93aaa6; --line:#21403c;
+  --sea:#4cc3b8; --sea-soft:#163330; --sand:#7d6a45; --coral:#f08a6c; --glow:#5ff0e2;
+  --land:#2a3a2a; --water:#123a37; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1716; --surface:#11211f; --fg:#e4efed; --muted:#93aaa6; --line:#21403c;
+  --sea:#4cc3b8; --sea-soft:#163330; --sand:#7d6a45; --coral:#f08a6c; --glow:#5ff0e2;
+  --land:#2a3a2a; --water:#123a37; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{background:#0c3b3a url(fotos/portada.jpg) center 62%/cover no-repeat;color:#f4fbfa;position:relative;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:3rem;min-height:min(78vh,640px);display:flex;align-items:flex-end}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,29,.15) 0%,rgba(4,30,29,.25) 45%,rgba(4,30,29,.82) 100%)}
+header.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;margin:.4rem 0 .8rem;text-wrap:balance}
+.hero p{max-width:58ch;margin:0;font-size:1.08rem;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.facts span{font-family:var(--mono);font-size:.8rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:.3rem .65rem;border-radius:999px}
+nav.menu{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.menu .wrap{display:flex;gap:1.1rem;overflow-x:auto;padding-block:.7rem;font-size:.92rem;font-weight:600}
+nav.menu a{color:var(--sea);text-decoration:none;white-space:nowrap}
+nav.menu a:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:3px}
+main{padding-block:2rem 4rem;display:grid;gap:3rem}
+section{scroll-margin-top:3.6rem}
+section h2{font-family:var(--display);font-weight:700;font-size:1.75rem;line-height:1.15;margin:0 0 .8rem;text-wrap:balance}
+section p{margin:.4rem 0;max-width:65ch}
+.lead{color:var(--muted)}
+.map{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.75rem;overflow-x:auto}
+.map svg{display:block;width:100%;min-width:320px;height:auto}
+.route{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.route li{display:grid;grid-template-columns:7.5rem 1fr;gap:.8rem;align-items:baseline;padding:.75rem 0;border-top:1px solid var(--line)}
+.route li:first-child{border-top:0}
+.route b{font-family:var(--mono);font-size:.82rem;color:var(--coral);font-weight:500}
+.route div{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;min-width:0}
+.card h3{font-family:var(--display);font-weight:700;font-size:1.12rem;margin:0 0 .25rem}
+.card .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sea)}
+.card p{margin:.35rem 0 0;font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+th,td{text-align:left;padding:.65rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);white-space:nowrap}
+.warn{background:var(--sea-soft);border-radius:12px;padding:1rem 1.1rem}
+.warn strong{color:var(--coral)}
+.glow{background:#071615;color:#d9f5f2;border-radius:14px;padding:1.4rem 1.2rem;position:relative;overflow:hidden}
+.glow h2{color:#eafffd}
+.glow canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
+.glow > *:not(canvas){position:relative}
+.small{font-size:.85rem;color:var(--muted)}
+.sources a{color:var(--sea)}
+.sources ul{padding-left:1.1rem;margin:.4rem 0}
+.trip{background:#06201f;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.trip canvas{display:block;width:100%;aspect-ratio:16/10;max-width:100%}
+.trip-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:.7rem .9rem;background:#0a2b29;color:#cfe9e5}
+.steps{display:flex;flex-wrap:wrap;gap:.35rem;min-width:0}
+.steps span{font-family:var(--mono);font-size:.74rem;padding:.25rem .55rem;border-radius:999px;border:1px solid #23524e;color:#7fa9a4;transition:all .3s}
+.steps span.on{background:#f08a6c;border-color:#f08a6c;color:#1b0d08}
+.steps span.done{color:#cfe9e5;border-color:#3c7b75}
+#repetir{font:600 .85rem var(--body);background:transparent;color:#eafffd;border:1px solid #4cc3b8;border-radius:8px;padding:.4rem .8rem;cursor:pointer}
+#repetir:hover{background:#4cc3b8;color:#06201f}
+#repetir:focus-visible{outline:2px solid #f08a6c;outline-offset:2px}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:10px;background:var(--sea-soft);min-width:0}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem .7rem .55rem;font-size:.82rem;font-weight:600;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.65))}
+.g-a{grid-column:span 4;aspect-ratio:16/10}.g-b{grid-column:span 2}.g-c{grid-column:span 2;aspect-ratio:4/3}.g-d{grid-column:span 3;aspect-ratio:3/2}
+.pano{border-radius:12px;overflow:hidden;margin-top:.5rem}.pano img{display:block;width:100%}
+.photo{margin:1rem 0 0;border-radius:12px;overflow:hidden}.photo img{display:block;width:100%}
+.photo figcaption,.pano+p{font-size:.8rem;color:var(--muted);padding-top:.35rem}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.vid{min-width:0}
+.vid button{all:unset;cursor:pointer;display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000 center/cover no-repeat}
+.vid button::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(212,89,58,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='white'/%3E%3C/svg%3E") center/34px no-repeat;box-shadow:0 6px 24px rgba(0,0,0,.4);transition:transform .2s}
+.vid button:hover::after{transform:scale(1.08)}
+.vid button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.vid h3{font-family:var(--display);font-size:1.02rem;margin:.55rem 0 .1rem}
+.vid p{margin:0;font-size:.85rem;color:var(--muted)}
+.vid.big{grid-column:1/-1}
+@media (max-width:560px){.gal{grid-template-columns:1fr 1fr}.g-a,.g-d{grid-column:1/-1}.g-b,.g-c{grid-column:span 1;aspect-ratio:1}.vids{grid-template-columns:1fr}}
+@media (max-width:560px){.trip canvas{aspect-ratio:4/5}.cards{grid-template-columns:1fr}.route li{grid-template-columns:1fr;gap:.1rem}}
+@media (prefers-reduced-motion:reduce){.glow canvas{display:none}}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Camboya · Golfo de Tailandia · 10,7° N</div>
+    <h1>Koh Rong</h1>
+    <p>La segunda isla más grande de Camboya: selva por dentro, más de veinte playas de arena blanca por fuera y plancton que brilla por la noche. Se llega en barco desde Sihanoukville, en la costa sur del país.</p>
+    <div class="facts"><span>≈ 78 km²</span><span>Febrero: 25 a 30 °C, seco</span><span>Barco: 45 a 75 min</span><span>Moneda: dólar y riel</span></div>
+  </div>
+</header>
+
+<nav class="menu" aria-label="Apartados"><div class="wrap">
+  <a href="#fotos">Fotos</a><a href="#videos">Vídeos</a><a href="#donde">Dónde está</a><a href="#barcos">Barcos</a><a href="#playas">Playas</a><a href="#plancton">Plancton</a><a href="#vuelos">Vuelos</a><a href="#ojo">Antes de ir</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="fotos">
+  <h2>Así es Koh Rong</h2>
+  <p class="lead">Fotos reales de la isla y de su vecina, Koh Rong Samloem.</p>
+  <div class="gal">
+    <figure class="g-a"><img src="fotos/koh-touch-desde-arriba.jpg" alt="Vista desde arriba de Koh Touch, la bahía y el muelle" loading="lazy"><figcaption>Koh Touch desde el mirador</figcaption></figure>
+    <figure class="g-b"><img src="fotos/muelle-aereo.jpg" alt="Muelle visto desde un dron sobre agua turquesa" loading="lazy"><figcaption>Muelle desde el aire</figcaption></figure>
+    <figure class="g-c"><img src="fotos/sok-san.jpg" alt="Rocas y agua turquesa en la bahía de Sok San" loading="lazy"><figcaption>Sok San</figcaption></figure>
+    <figure class="g-c"><img src="fotos/playa-koh-tuich.jpg" alt="Playa de arena blanca con rocas y un islote al fondo" loading="lazy"><figcaption>Islote de Koh Tuich</figcaption></figure>
+    <figure class="g-c"><img src="fotos/agua.jpg" alt="Agua transparente y verde en la orilla" loading="lazy"><figcaption>Agua a ras de orilla</figcaption></figure>
+    <figure class="g-d"><img src="fotos/lazy-beach.jpg" alt="Lazy Beach al atardecer con la colina al fondo" loading="lazy"><figcaption>Lazy Beach, Koh Rong Samloem</figcaption></figure>
+    <figure class="g-d"><img src="fotos/noche.jpg" alt="Bares iluminados de noche reflejados en el agua" loading="lazy"><figcaption>Koh Touch de noche</figcaption></figure>
+    <figure class="g-c"><img src="fotos/pueblo.jpg" alt="Paseo del pueblo con palmeras junto a la playa" loading="lazy"><figcaption>El paseo del pueblo</figcaption></figure>
+    <figure class="g-c"><img src="fotos/saracen-rocas.jpg" alt="Playa con rocas en Saracen Bay" loading="lazy"><figcaption>Saracen Bay</figcaption></figure>
+    <figure class="g-c"><img src="fotos/playa-larga.jpg" alt="Playa de arena blanca con árbol en primer plano" loading="lazy"><figcaption>Arena blanca y casi vacía</figcaption></figure>
+  </div>
+  <div class="pano"><img src="fotos/panoramica.jpg" alt="Panorámica de la costa de Koh Rong" loading="lazy"></div>
+</section>
+
+<section id="videos">
+  <h2>Vídeos para verla en movimiento</h2>
+  <p class="lead">Se cargan al pulsar, así la página va rápida.</p>
+  <div class="vids">
+    <div class="vid big"><button type="button" data-yt="RYZyxnQVtcU" aria-label="Reproducir: Koh Rong desde el dron"></button><h3>Koh Rong desde el dron</h3><p>2 min · Playas y selva en 4K</p></div>
+    <div class="vid"><button type="button" data-yt="MXSmXoM1Y3M" aria-label="Reproducir: guía de las dos islas"></button><h3>Guía de las dos islas</h3><p>10 min · Koh Rong y Koh Rong Samloem, en inglés</p></div>
+    <div class="vid"><button type="button" data-yt="hZawh3gcXZU" aria-label="Reproducir: Koh Rong Samloem desde el aire"></button><h3>Koh Rong Samloem desde el aire</h3><p>6 min · La isla tranquila</p></div>
+  </div>
+</section>
+
+<section id="donde">
+  <h2>Dónde está</h2>
+  <p class="lead">Frente a Sihanoukville, unos 25 km mar adentro. Al lado está su hermana pequeña, Koh Rong Samloem, más tranquila. Así sería el viaje desde Málaga, puerta a puerta:</p>
+  <div class="trip">
+    <canvas id="globo" aria-label="Animación del viaje sobre un mapa real: Málaga, escala en Doha, Phnom Penh, carretera a Sihanoukville y lancha a Koh Rong"></canvas>
+    <div class="trip-bar">
+      <div class="steps" id="pasos">
+        <span data-p="0">Málaga</span><span data-p="1">Doha · 7 h</span><span data-p="2">Phnom Penh · 8 h</span><span data-p="3">Sihanoukville · 3 h</span><span data-p="4">Koh Rong · 45 min</span>
+      </div>
+      <button id="repetir" type="button">Repetir viaje</button>
+    </div>
+  </div>
+  <p class="small">Mapa real (Natural Earth). Escala de ejemplo en Doha; con Turkish es en Estambul y con Emirates en Dubái.</p>
+</section>
+
+<section id="barcos">
+  <h2>Cómo se llega en barco</h2>
+  <p>Todo pasa por Sihanoukville. Desde el aeropuerto de Phnom Penh hay unas 3 horas por la autopista en taxi o furgoneta (el bus normal tarda más). Sihanoukville también tiene aeropuerto propio (KOS) con algunos vuelos regionales.</p>
+  <ul class="route">
+    <li><b>Lanchas rápidas</b><div>45 a 75 minutos. Varias compañías: GTVC, Island Speed Ferry, Buva Sea, Speed Ferry Cambodia. Salidas desde las 8:45 hasta media tarde, aproximadamente cada hora.</div></li>
+    <li><b>Precio</b><div>De 8,50 $ a 34 $ por trayecto según la compañía y el muelle, más o menos de 8 a 30 €. Ida y vuelta suele salir mejor de precio.</div></li>
+    <li><b>Muelles</b><div>Koh Touch (el pueblo principal) y Long Set Beach. Algunas lanchas paran antes en Koh Rong Samloem (Saracen Bay).</div></li>
+    <li><b>Ojo</b><div>Con mar movido se retrasan o se cancelan, y hay quejas de retrasos y cambios de barco. Mejor no encadenar el último barco con un vuelo el mismo día.</div></li>
+  </ul>
+  <figure class="photo"><img src="fotos/lancha.jpg" alt="Lancha rápida blanca y azul atracada en Koh Rong" loading="lazy"><figcaption>Una de las lanchas rápidas que hacen el trayecto desde Sihanoukville.</figcaption></figure>
+</section>
+
+<section id="playas">
+  <h2>Qué playas hay</h2>
+  <div class="cards">
+    <div class="card"><div class="tag">Ambiente</div><h3>Koh Touch</h3><p>El pueblo donde llegan los barcos: bares, hostales y ambiente mochilero. Práctico para dormir la primera noche.</p></div>
+    <div class="card"><div class="tag">Larga y animada</div><h3>Long Set (4K)</h3><p>A 15 minutos andando de Koh Touch. Resorts y bares en primera línea, y el mejor sitio para ver el plancton.</p></div>
+    <div class="card"><div class="tag">La más salvaje</div><h3>Sok San (Long Beach)</h3><p>En la costa oeste, unos 7 km de arena casi vacía. El pueblo pesquero de Sok San tiene marisco barato y las mejores puestas de sol.</p></div>
+    <div class="card"><div class="tag">Desconexión total</div><h3>Koh Rong Samloem</h3><p>La isla de al lado: Saracen Bay y Lazy Beach. Poca electricidad y casi nada que hacer, que es justo su gracia.</p></div>
+  </div>
+  <p class="small">Las guías recomiendan 3 a 5 días para ver las dos islas.</p>
+</section>
+
+<section id="plancton" class="glow" aria-label="Plancton bioluminiscente">
+  <canvas id="plk" aria-hidden="true"></canvas>
+  <h2>El plancton que brilla</h2>
+  <p>De noche, al mover el agua, se enciende en puntos azules. Se ve todo el año, mejor en noches sin luna y lejos de las luces.</p>
+  <p><strong>Febrero de 2027:</strong> la luna nueva cae el sábado 6 de febrero. Los días de alrededor son los mejores para verlo. Con luna llena, hacia el día 20, se ve mucho menos.</p>
+  <div class="vid" style="max-width:520px;margin-top:1rem"><button type="button" data-yt="5IsJe0sVySM" aria-label="Reproducir: plancton en Koh Rong"></button><h3 style="color:#eafffd">El plancton grabado en Koh Rong</h3><p style="color:#9cc9c3">2 min · De noche, en la orilla</p></div>
+</section>
+
+<section id="vuelos">
+  <h2>Vuelos desde Málaga en febrero</h2>
+  <p class="lead">No hay vuelo directo. Todos llevan una escala y se aterriza en Phnom Penh, en el aeropuerto nuevo Techo (KTI).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Ruta</th><th>Escala</th><th>Ida y vuelta</th></tr></thead>
+    <tbody>
+      <tr><td>Turkish Airlines</td><td>Estambul</td><td class="num">desde 1.175 €</td></tr>
+      <tr><td>Qatar Airways</td><td>Doha</td><td class="num">≈ 950 a 1.250 €</td></tr>
+      <tr><td>Emirates</td><td>Dubái</td><td class="num">≈ 950 a 1.250 €</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Precios de referencia de comparadores, en euros, con tasas e impuestos incluidos, para un adulto en turista. Febrero de 2027 aún no tiene tarifas publicadas en todas las compañías, así que hay que confirmarlos con fechas concretas. Viaje total: unas 18 a 22 horas.</p>
+  <div class="warn"><p><strong>Tu agenda:</strong> el sábado 27 de febrero de 2027 tienes el taller de IA en Zaragoza. El viaje tiene que acabar antes, con margen para el desfase horario (Camboya va 6 horas por delante de España).</p></div>
+</section>
+
+<section id="ojo">
+  <h2>Antes de ir</h2>
+  <ul class="route">
+    <li><b>Visado</b><div>Hace falta visado de turista. Se saca en línea (e-visa) antes de ir o se paga al llegar. Pasaporte con al menos 6 meses de validez.</div></li>
+    <li><b>Dinero</b><div>Se paga en dólares en casi todo; el cambio pequeño te lo dan en rieles. En la isla hay pocos cajeros: lleva efectivo desde tierra.</div></li>
+    <li><b>Equipaje</b><div>Con solo mochila, el barco y los traslados se hacen mucho más fáciles: en muchos muelles se baja andando por la arena.</div></li>
+    <li><b>Luz e internet</b><div>Hay cobertura móvil en Koh Touch y Long Set. En las playas apartadas y en Samloem, la electricidad va a horas.</div></li>
+  </ul>
+</section>
+
+<section class="sources small">
+  <h2 style="font-size:1.1rem">Créditos de las fotos</h2>
+  <ul><li>Koh Rong - Plage de sable fin: Peazapata, <a href="https://commons.wikimedia.org/wiki/File:Koh_Rong_-_Plage_de_sable_fin.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</li><li>Koh Rong - Cambodia (50925116073): Rômulo  Gama Ferreira from Vitória-ES, <a href="https://commons.wikimedia.org/wiki/File:Koh_Rong_-_Cambodia_(50925116073).jpg" target="_blank" rel="noopener">CC BY 2.0</a>, Wikimedia Commons</li><li>Koh Tuich Island off Koh Rong Island beach, June 2014: Wikirictor, <a href="https://commons.wikimedia.org/wiki/File:Koh_Tuich_Island_off_Koh_Rong_Island_beach,_June_2014.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a>, Wikimedia Commons</li><li>Sok San Beach bay Koh Rong: Wikirictor, <a href="https://commons.wikimedia.org/wiki/File:Sok_San_Beach_bay_Koh_Rong.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a>, Wikimedia Commons</li><li>Lazy Beach, Koh Rong Sanloem: Treehill, <a href="https://commons.wikimedia.org/wiki/File:Lazy_Beach,_Koh_Rong_Sanloem.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</li><li>Koh Rong - Cambodia (50925115453): Rômulo  Gama Ferreira from Vitória-ES, <a href="https://commons.wikimedia.org/wiki/File:Koh_Rong_-_Cambodia_(50925115453).jpg" target="_blank" rel="noopener">CC BY 2.0</a>, Wikimedia Commons</li><li>Koh Rong island: Wikirictor, <a href="https://commons.wikimedia.org/wiki/File:Koh_Rong_island.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a>, Wikimedia Commons</li><li>Koh Rong - Cambodia (50925116473): Rômulo  Gama Ferreira from Vitória-ES, <a href="https://commons.wikimedia.org/wiki/File:Koh_Rong_-_Cambodia_(50925116473).jpg" target="_blank" rel="noopener">CC BY 2.0</a>, Wikimedia Commons</li><li>Koh Rong - Cambodia (50925930302): Rômulo  Gama Ferreira from Vitória-ES, <a href="https://commons.wikimedia.org/wiki/File:Koh_Rong_-_Cambodia_(50925930302).jpg" target="_blank" rel="noopener">CC BY 2.0</a>, Wikimedia Commons</li><li>Pier on Koh Rong Island: Kris Martyn, <a href="https://commons.wikimedia.org/wiki/File:Pier_on_Koh_Rong_Island.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</li><li>Speedboot von Shianoukville zur Insel Koh Rong: Stefan Rohner, <a href="https://commons.wikimedia.org/wiki/File:Speedboot_von_Shianoukville_zur_Insel_Koh_Rong.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</li><li>Koh Rong - bateaux: Peazapata, <a href="https://commons.wikimedia.org/wiki/File:Koh_Rong_-_bateaux.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</li><li>Wv Koh Rong banner: Treehill, <a href="https://commons.wikimedia.org/wiki/File:Wv_Koh_Rong_banner.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</li><li>Rocky Islands north of Saracen Bay, Koh Rong Sanloem: Treehill, <a href="https://commons.wikimedia.org/wiki/File:Rocky_Islands_north_of_Saracen_Bay,_Koh_Rong_Sanloem.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</li></ul>
+  <h2 style="font-size:1.1rem">Fuentes</h2>
+  <ul>
+    <li><a href="https://www.turkishairlines.com/en-es/flights-from-malaga-to-phnom-penh" target="_blank" rel="noopener">Turkish Airlines, Málaga a Phnom Penh</a></li>
+    <li><a href="https://www.trabber.es/en/flights-malaga-phnom-penh-agp-pnh/" target="_blank" rel="noopener">Trabber, estadísticas de la ruta</a></li>
+    <li><a href="https://12go.asia/en/ferry/sihanoukville/koh-rong/" target="_blank" rel="noopener">12Go, barcos Sihanoukville a Koh Rong</a></li>
+    <li><a href="https://www.directferries.com/sihanoukville_koh_rong_koh_touch_port_ferry.htm" target="_blank" rel="noopener">Direct Ferries, Koh Touch</a></li>
+    <li><a href="https://www.lonelyplanet.com/articles/guide-to-cambodian-islands" target="_blank" rel="noopener">Lonely Planet, islas de Camboya</a></li>
+    <li><a href="https://www.idctravel.com/blog/best-time-to-visit-koh-rong.html" target="_blank" rel="noopener">IDC Travel, cuándo ir a Koh Rong</a></li>
+  </ul>
+</section>
+
+</main>
+
+<script>
+document.querySelectorAll('[data-yt]').forEach(function(b){var id=b.getAttribute('data-yt');
+  b.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';
+  b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label').replace('Reproducir: ','');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);});});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(function(){
+  var cv=document.getElementById('globo'); if(!cv||!window.d3) return;
+  var ctx=cv.getContext('2d'), dpr=Math.min(window.devicePixelRatio||1,2), W=0,H=0;
+  var P={mal:[-4.42,36.72],doh:[51.61,25.27],pnh:[104.97,11.37],sih:[103.52,10.63],kr:[103.26,10.73],krs:[103.30,10.59]};
+  var road=[[104.97,11.37],[104.6,11.32],[104.2,11.1],[103.9,10.85],[103.65,10.7],[103.52,10.63]];
+  var boat=[[103.52,10.63],[103.42,10.68],[103.26,10.73]];
+  var tierra=null, costa=null, start=0, raf=0, running=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var steps=[].slice.call(document.querySelectorAll('#pasos span'));
+  var proj=d3.geoOrthographic().clipAngle(90).precision(.3);
+  var path=d3.geoPath(proj,ctx);
+  var leg1=d3.geoInterpolate(P.mal,P.doh), leg2=d3.geoInterpolate(P.doh,P.pnh);
+  var grat=d3.geoGraticule10();
+  function size(){var r=cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function clamp(t){return t<0?0:t>1?1:t}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function lerpLL(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t)]}
+  function line(coords,col,w,dash){ctx.beginPath(); path({type:'LineString',coordinates:coords}); ctx.strokeStyle=col; ctx.lineWidth=w; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]);}
+  function dot(ll,col,r,ring){var p=proj(ll); if(!p) return null; var g=d3.geoDistance(ll,invC()); if(g>Math.PI/2) return null;
+    if(ring){ctx.beginPath(); ctx.arc(p[0],p[1],r*2.6,0,6.28); ctx.fillStyle='rgba(240,138,108,.25)'; ctx.fill();}
+    ctx.beginPath(); ctx.arc(p[0],p[1],r,0,6.28); ctx.fillStyle=col; ctx.fill(); return p;}
+  function invC(){var r=proj.rotate(); return [-r[0],-r[1]];}
+  function label(ll,txt,sub,dx,dy,alpha){var p=proj(ll); if(!p||d3.geoDistance(ll,invC())>Math.PI/2) return; ctx.globalAlpha=alpha==null?1:alpha;
+    ctx.font='600 '+(W<500?12:14)+'px Inter, system-ui, sans-serif'; ctx.fillStyle='#eafffd'; ctx.textAlign=dx<0?'right':'left';
+    ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=4; ctx.fillText(txt,p[0]+dx,p[1]+dy);
+    if(sub){ctx.font='500 '+(W<500?10:11)+'px "JetBrains Mono", monospace'; ctx.fillStyle='#9cc9c3'; ctx.fillText(sub,p[0]+dx,p[1]+dy+(W<500?14:16));}
+    ctx.shadowBlur=0; ctx.globalAlpha=1;}
+  function plane(a,b,col){var p=proj(a),q=proj(b); if(!p||!q) return; var ang=Math.atan2(q[1]-p[1],q[0]-p[0]);
+    ctx.save(); ctx.translate(p[0],p[1]); ctx.rotate(ang); ctx.fillStyle=col; ctx.beginPath();
+    ctx.moveTo(9,0); ctx.lineTo(-6,-6); ctx.lineTo(-3,0); ctx.lineTo(-6,6); ctx.closePath(); ctx.fill(); ctx.restore();}
+  // linea de tiempo en segundos
+  var T={hold:1.2, f1:3.2, f2:3.6, zoom:2.6, road:1.8, boat:1.6};
+  var t1=T.hold, t2=t1+T.f1, t3=t2+T.f2, t4=t3+T.zoom, t5=t4+T.road, t6=t5+T.boat;
+  function frame(now){
+    var s=reduce?t6+1:(now-start)/1000;
+    var R=Math.min(W,H)*0.46, zoomS=W*14, center, scale=R, z=0;
+    var a1=ease(clamp((s-t1)/T.f1)), a2=ease(clamp((s-t2)/T.f2)), az=ease(clamp((s-t3)/T.zoom));
+    var ar=ease(clamp((s-t4)/T.road)), ab=ease(clamp((s-t5)/T.boat));
+    var plPos= s<t2? leg1(a1) : leg2(a2);
+    var camFlight= s<t1? P.mal : [plPos[0], lerp(plPos[1],20,.35)];
+    var target=[103.75,10.95];
+    if(s>=t3){center=lerpLL([P.pnh[0],lerp(P.pnh[1],20,.35)],target,az); scale=Math.exp(lerp(Math.log(R),Math.log(zoomS),az)); z=az;} else {center=camFlight;}
+    proj.rotate([-center[0],-center[1]]).scale(scale).translate([W/2,H/2]);
+    ctx.clearRect(0,0,W,H);
+    // halo y oceano
+    var g=ctx.createRadialGradient(W/2,H/2,scale*.2,W/2,H/2,scale*1.15); g.addColorStop(0,'#0f4a47'); g.addColorStop(1,'#06201f');
+    ctx.fillStyle='#06201f'; ctx.fillRect(0,0,W,H);
+    ctx.beginPath(); path({type:'Sphere'}); ctx.fillStyle=g; ctx.fill();
+    if(z<.6){ctx.globalAlpha=.18*(1-z/.6); ctx.beginPath(); path(grat); ctx.strokeStyle='#8fd8cf'; ctx.lineWidth=.5; ctx.stroke(); ctx.globalAlpha=1;}
+    if(tierra){ctx.globalAlpha=1-clamp((z-.55)/.35); ctx.beginPath(); path(tierra); ctx.fillStyle='#3d6b55'; ctx.fill(); ctx.strokeStyle='#5f9479'; ctx.lineWidth=.6; ctx.stroke(); ctx.globalAlpha=1;}
+    if(costa&&z>.4){ctx.globalAlpha=clamp((z-.4)/.4); ctx.beginPath(); path(costa); ctx.fillStyle='#3d6b55'; ctx.fill(); ctx.strokeStyle='#7fb89a'; ctx.lineWidth=1; ctx.stroke(); ctx.globalAlpha=1;}
+    if(costa&&z>.85){ctx.globalAlpha=clamp((z-.85)/.15);
+      costa.features.forEach(function(f){var c=d3.geoCentroid(f); if(d3.geoDistance(c,P.kr)<.0035||d3.geoDistance(c,P.krs)<.0025){ctx.beginPath(); path(f); ctx.fillStyle='#e9d9b8'; ctx.fill(); ctx.strokeStyle='#f08a6c'; ctx.lineWidth=1.5; ctx.stroke();}});
+      ctx.globalAlpha=1;}
+    // ruta aerea
+    var lw=z>.3?Math.max(0,2.2*(1-z)):2.2;
+    if(lw>0){ if(s>t1){var n=24,pts=[]; for(var i=0;i<=n;i++) pts.push(leg1(a1*i/n)); line(pts,'#f08a6c',lw,[]);}
+      if(s>t2){var pts2=[]; for(var j=0;j<=24;j++) pts2.push(leg2(a2*j/24)); line(pts2,'#f08a6c',lw,[]);}}
+    if(z<.25){
+      dot(P.mal,'#eafffd',4,s<t1+.4); label(P.mal,'Málaga',s<t1+1?'salida':null,9,4);
+      if(s>t2-.4) {dot(P.doh,'#eafffd',3.5,s<t2+.6); label(P.doh,'Doha','escala',9,4);}
+      if(s>t3-.5) {dot(P.pnh,'#eafffd',4,true); label(P.pnh,'Phnom Penh','aeropuerto Techo',9,4);}
+      if(s>t1&&s<t3){var nxt= s<t2? leg1(Math.min(1,a1+.01)) : leg2(Math.min(1,a2+.01)); if(d3.geoDistance(plPos,nxt)>1e-6) plane(plPos,nxt,'#ffffff'); }
+    }
+    if(z>.75){var al=clamp((z-.75)/.25);
+      ctx.globalAlpha=al; dot(P.pnh,'#eafffd',5,false); ctx.globalAlpha=1; label(P.pnh,'Phnom Penh',null,-10,-10,al);
+      if(s>t4){var rn=Math.max(2,Math.round(ar*(road.length-1)*10)); var rp=[]; var sm=d3.geoInterpolate;
+        for(var k=0;k<road.length-1;k++){for(var u=0;u<10;u++){if(rp.length>=rn) break; rp.push(sm(road[k],road[k+1])(u/10));}} if(ar>=1) rp.push(road[road.length-1]);
+        line(rp,'#f3d27a',2.5,[]); if(ar>0&&ar<1){var last=rp[rp.length-1]; dot(last,'#f3d27a',4,true);} }
+      if(s>t4+T.road*.8){dot(P.sih,'#eafffd',4.5,false); label(P.sih,'Sihanoukville','3 h en coche',10,16);}
+      if(s>t5){var bp=[]; var bn=Math.max(2,Math.round(ab*20)); for(var q=0;q<bn;q++){var tt=q/19*1; var seg=tt<.5?d3.geoInterpolate(boat[0],boat[1])(tt*2):d3.geoInterpolate(boat[1],boat[2])((tt-.5)*2); bp.push(seg);}
+        line(bp,'#5ff0e2',2.5,[6,5]); if(ab<1) dot(bp[bp.length-1],'#5ff0e2',4,true);}
+      if(s>t6-.3){dot(P.kr,'#f08a6c',5,true); label(P.kr,'Koh Rong','45 min en lancha',-12,-10); label(P.krs,'Koh Rong Samloem',null,-10,14,.85);}
+      ctx.globalAlpha=al*.8; ctx.font='italic 500 12px Inter, system-ui, sans-serif'; ctx.fillStyle='#9cc9c3'; ctx.textAlign='left';
+      var gp=proj([102.9,10.1]); if(gp) ctx.fillText('Golfo de Tailandia',gp[0],gp[1]); var cp=proj([104.4,12.0]); if(cp) ctx.fillText('CAMBOYA',cp[0],cp[1]); ctx.globalAlpha=1;
+    }
+    var ph= s<t1?0 : s<t2?1 : s<t4?2 : s<t5?3 : 4; if(s>=t6) ph=5;
+    steps.forEach(function(el,i){el.classList.toggle('on',i===ph||(ph===5&&i===4)); el.classList.toggle('done',i<ph);});
+    if(s<t6+.2){running=true; raf=requestAnimationFrame(frame);} else running=false;
+  }
+  function play(){cancelAnimationFrame(raf); start=performance.now(); raf=requestAnimationFrame(frame);}
+  document.getElementById('repetir').addEventListener('click',play);
+  window.addEventListener('resize',function(){size(); if(!running) requestAnimationFrame(frame);});
+  size(); requestAnimationFrame(frame);
+  Promise.all([fetch('tierra.json').then(function(r){return r.json()}),fetch('costa.json').then(function(r){return r.json()})]).then(function(d){
+    // quita poligonos que el redondeo dejo del reves (pintarian todo el globo)
+    function fix(f){var g=f.geometry; if(!g) return; if(g.type==='Polygon') g={type:'MultiPolygon',coordinates:[g.coordinates]};
+      g.coordinates=g.coordinates.filter(function(p){return d3.geoArea({type:'Polygon',coordinates:p})<2*Math.PI;}); f.geometry=g;}
+    d[0].features.forEach(fix); d[1].features.forEach(fix);
+    tierra=d[0]; costa=d[1];
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect(); play();}},{threshold:.4}); io.observe(cv);} else play();
+  }).catch(function(){play();});
+})();
+</script>
+<script>
+(function(){
+  var c=document.getElementById('plk'); if(!c||!c.getContext) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var x=c.getContext('2d'), dots=[], w, h, dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){var r=c.getBoundingClientRect(); w=r.width; h=r.height; c.width=w*dpr; c.height=h*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    dots=[]; for(var i=0;i<Math.round(w*h/2600);i++) dots.push({x:Math.random()*w,y:Math.random()*h,p:Math.random()*6.28,s:.4+Math.random()*1.4});}
+  function draw(t){x.clearRect(0,0,w,h);
+    for(var i=0;i<dots.length;i++){var d=dots[i]; var a=.15+.6*Math.max(0,Math.sin(d.p+t/900*d.s));
+      x.beginPath(); x.arc(d.x,d.y,1.2+d.s,0,6.28); x.fillStyle='rgba(95,240,226,'+a.toFixed(3)+')'; x.shadowColor='#5ff0e2'; x.shadowBlur=8; x.fill();}
+    requestAnimationFrame(draw);}
+  size(); window.addEventListener('resize',size); requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>
